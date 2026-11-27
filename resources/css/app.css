@@ -1,0 +1,113 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+    --color-primary: #173F78;
+    --color-navy: #102B50;
+    --color-secondary-blue: #285A91;
+    --color-gold: #C49A43;
+    --color-light-gold: #E0C17C;
+    --color-ivory: #FDFBF7;
+    --color-white: #FFFFFF;
+    --color-text-main: #1E293B;
+    --color-text-muted: #64748B;
+    --color-bg-light: #F8FAFC;
+    --color-border: #E2E8F0;
+}
+
+@layer base {
+    html {
+        scroll-behavior: smooth;
+    }
+    body {
+        @apply antialiased text-slate-800 bg-[#FAFBFD] selection:bg-amber-100 selection:text-primary-900;
+        font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    }
+    h1, h2, h3, .font-institutional {
+        font-family: 'Playfair Display', Georgia, serif;
+    }
+}
+
+@layer components {
+    .container-institutional {
+        @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
+    }
+
+    .btn-gold {
+        @apply inline-flex items-center justify-center px-6 py-3 rounded-xl font-bold text-xs uppercase tracking-wider bg-gradient-to-r from-gold-500 via-gold-400 to-gold-500 text-slate-950 hover:from-gold-400 hover:to-gold-300 transition-all duration-200 shadow-lg shadow-gold-500/25 hover:shadow-gold-500/40 transform hover:-translate-y-0.5 active:translate-y-0;
+    }
+
+    .btn-primary-blue {
+        @apply inline-flex items-center justify-center px-6 py-3 rounded-xl font-bold text-xs uppercase tracking-wider bg-gradient-to-r from-primary-700 via-primary-600 to-primary-700 text-white hover:from-primary-600 hover:to-primary-500 transition-all duration-200 shadow-lg shadow-primary-900/20 hover:shadow-primary-900/35 transform hover:-translate-y-0.5 active:translate-y-0;
+    }
+
+    .btn-outline-institutional {
+        @apply inline-flex items-center justify-center px-6 py-3 rounded-xl font-bold text-xs uppercase tracking-wider bg-white/80 border border-slate-300 text-slate-800 hover:bg-white hover:border-gold-400 hover:text-primary-800 transition duration-150 shadow-sm;
+    }
+
+    .btn-secondary {
+        @apply inline-flex items-center justify-center px-5 py-2.5 rounded-xl font-semibold text-xs bg-white border border-slate-200 text-slate-700 hover:bg-slate-50 hover:border-gold-300 hover:text-primary-900 transition duration-150 shadow-sm;
+    }
+
+    .card-institutional {
+        @apply bg-white rounded-2xl border border-slate-200/80 shadow-institutional hover:shadow-institutional-lg hover:border-gold-300/80 transition duration-300;
+    }
+
+    .badge-institutional {
+        @apply inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold tracking-wide uppercase;
+    }
+}
+
+/* Glowing Animated Gradient Border Frame for Video Section */
+@keyframes glowingBorderRotate {
+    0% {
+        background-position: 0% 50%;
+    }
+    50% {
+        background-position: 100% 50%;
+    }
+    100% {
+        background-position: 0% 50%;
+    }
+}
+
+.glowing-border-frame {
+    position: relative;
+    padding: 3px;
+    border-radius: 1.75rem;
+    background: linear-gradient(120deg, #C89D3C, #173F78, #E8D499, #2A6FAD, #C89D3C);
+    background-size: 300% 300%;
+    animation: glowingBorderRotate 8s ease infinite;
+    box-shadow: 0 16px 45px -12px rgba(200, 157, 60, 0.28), 0 24px 60px -15px rgba(23, 63, 120, 0.18);
+}
+
+.glowing-border-inner {
+    border-radius: 1.55rem;
+    background: #000000;
+    overflow: hidden;
+}
+
+/* Elegant Text Gradients */
+.text-gradient-gold {
+    background: linear-gradient(135deg, #B0832C 0%, #D4A843 50%, #8E6421 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.text-gradient-royal {
+    background: linear-gradient(135deg, #133565 0%, #173F78 50%, #2A6FAD 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+/* Smooth Image Reveal & Hover Enhancements */
+.image-zoom-container {
+    overflow: hidden;
+}
+.image-zoom-container img {
+    transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.image-zoom-container:hover img {
+    transform: scale(1.05);
+}
